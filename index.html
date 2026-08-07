@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0b5ed7">
 <title>سجل الحوادث والإصابات</title>
 <style>
   :root{
@@ -940,7 +941,15 @@ function buildSingleReportHtml(r, cat){
       ${notesRow}
       ${attachRow}
     </tbody></table>
-  </body></html>`;
+  </body></html>`;<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("Safety App: Service Worker registered"))
+      .catch(error => console.error("Service Worker error:", error));
+  });
+}
+</script>
 }
 
 initApp();
