@@ -1,0 +1,30 @@
+{
+  "name": "safety-app",
+  "version": "1.0.0",
+  "description": "Safety PWA packaged for Mobile and Desktop",
+  "main": "electron/main.js",
+  "scripts": {
+    "prepare:www": "node scripts/copy-www.js",
+    "electron:dev": "npm run prepare:www && npx electron .",
+    "electron:build": "npm run prepare:www && npx electron-builder --mac --win --linux",
+    "capacitor:init": "npx @capacitor/cli init safety-app com.monir.safety --web-dir=www",
+    "capacitor:copy": "npm run prepare:www && npx cap copy",
+    "capacitor:open:android": "npm run capacitor:copy && npx cap open android",
+    "capacitor:open:ios": "npm run capacitor:copy && npx cap open ios"
+  },
+  "build": {
+    "appId": "com.monir.safety",
+    "productName": "Safety",
+    "files": [
+      "www/**/*",
+      "electron/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {"buildResources": "build"}
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.0.0",
+    "@capacitor/cli": "^5.0.0"
+  }
+}
